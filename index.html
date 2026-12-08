@@ -3,162 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#083220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Thunee</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0e2a1f">
 <style>:root{
-  --felt:#0e4d31; --felt2:#083220; --ink:#f4efe2; --muted:#a9c2b3;
-  --gold:#f2c14e; --us:#f2c14e; --them:#7cc6fe; --red:#c62828; --card:#fbf8f1;
-  --panel:rgba(0,0,0,.28); --line:rgba(255,255,255,.14);
+  --ink:#f5ead0; --ink2:rgba(245,234,208,.65); --ink3:rgba(245,234,208,.4);
+  --line:rgba(245,234,208,.1); --line2:rgba(255,255,255,.1);
+  --panel:linear-gradient(rgba(28,22,20,.85),rgba(16,10,8,.92));
+  --sh-panel:0 24px 60px -12px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.04);
+  --sh-object:0 1px 0 rgba(0,0,0,.35),0 8px 14px -4px rgba(0,0,0,.45);
+  --sh-lifted:0 2px 0 rgba(0,0,0,.4),0 22px 32px -10px rgba(0,0,0,.55);
+  --gold:#f0c14a; --gold2:#b8912f; --us:#f0c14a; --them:#8fcaf5;
+  --paper:#fbf6e9; --paper2:#f3ecd8; --cink:#1c1a14; --red:#c83a3a;
+  --back1:#b22b2b; --back2:#7a1818;
+  --f-display:"Outfit",system-ui,sans-serif; --f-ui:"DM Sans",system-ui,sans-serif; --f-mono:"Space Mono",ui-monospace,"SF Mono",monospace;
   --cw:min(14.5vw,66px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--felt2);color:var(--ink);
-  font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
-body{background:radial-gradient(ellipse at 50% 40%,var(--felt) 0%,var(--felt2) 75%) fixed}
-button{font:inherit;color:inherit;border:0;cursor:pointer}
+html,body{margin:0;height:100%;color:var(--ink);font:14px/1.4 var(--f-ui);overscroll-behavior:none;background:#0e2a1f}
+body{background:radial-gradient(120% 90% at 50% 30%,#1c4634 0%,#0e2a1f 75%) fixed}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 input{font:inherit}
 .hide{display:none!important}
 #app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.label,.field label,.team h3{font:700 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
 
 /* buttons */
-.btn{background:var(--gold);color:#2a1d00;font-weight:700;padding:12px 18px;border-radius:12px;
-  box-shadow:0 3px 0 #a67c12;letter-spacing:.2px}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a67c12}
-.btn.ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.danger{background:#e2564b;color:#fff;box-shadow:0 3px 0 #9b2c24}
-.btn.small{padding:8px 12px;border-radius:10px;font-size:14px}
-.btn:disabled{opacity:.4;pointer-events:none}
+.btn{background:linear-gradient(var(--gold),var(--gold2));color:#1a1208;font:700 15.5px/1 var(--f-display);letter-spacing:-.01em;
+  padding:13px 18px;border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 0 rgba(0,0,0,.5),0 4px 10px -2px rgba(0,0,0,.5);
+  transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.btn.ghost{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02));color:var(--ink);
+  border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);font-weight:600}
+.btn.danger{background:linear-gradient(#e0574a,#a8332a);color:#fff}
+.btn.small{padding:9px 13px;font-size:14px;border-radius:9px}
+.btn.mono{font:700 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 11px}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn.on{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.center{justify-content:center}
 .stack{display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--ink2)}
+.small{font-size:12.5px}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-panel);padding:18px}
+.divider{display:flex;align-items:center;gap:10px;font:700 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,234,208,.18),transparent)}
 
 /* home */
-.home{padding:28px 20px;gap:18px}
-.logo{text-align:center;margin:18px 0 6px}
-.logo h1{font-family:Georgia,"Times New Roman",serif;font-size:56px;margin:0;letter-spacing:2px;color:var(--gold);
-  text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.logo .suits{font-size:22px;letter-spacing:10px;opacity:.85}
-.logo .suits .r{color:#ff6b6b}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
-.field input{background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:12px;font-size:17px}
-.code-input{text-transform:uppercase;letter-spacing:6px;text-align:center;font-weight:700}
-.card-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.muted{color:var(--muted)}
-.small{font-size:13px}
+.home{padding:40px 18px 24px;gap:16px}
+.logo{text-align:center;margin:10px 0 8px}
+.logo h1{font:800 52px/1 var(--f-display);letter-spacing:-.02em;margin:0;color:var(--ink)}
+.logo .sub{color:var(--ink2);font-size:13px;margin-top:6px}
+.logo .suits{font-size:18px;letter-spacing:10px;margin-top:8px;color:var(--ink3)}
+.logo .suits .r{color:#e06a5f}
+.field{display:flex;flex-direction:column;gap:7px}
+.field input{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--ink);padding:13px 14px;border-radius:10px;font-size:15px;outline:none}
+.field input:focus{border-color:rgba(240,193,74,.5)}
+.field input::placeholder{color:var(--ink3)}
+.code-input{font-family:var(--f-mono)!important;text-transform:uppercase;letter-spacing:.4em;text-align:center}
+.foot{text-align:center;font:400 11px var(--f-mono);color:var(--ink3);letter-spacing:.04em}
 
 /* lobby */
-.lobby{padding:18px 16px;gap:14px}
+.lobby{padding:22px 16px;gap:14px}
 .roomcode{text-align:center}
-.roomcode .code{font-size:44px;font-weight:800;letter-spacing:8px;color:var(--gold)}
+.roomcode .code{font:800 46px/1.1 var(--f-mono);letter-spacing:.25em;color:var(--gold);margin:4px 0 8px}
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.team h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
-.seat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;min-height:66px}
-.seat .nm{font-weight:700}
-.seat.empty{border-style:dashed;color:var(--muted)}
-.seat.mine{box-shadow:inset 0 0 0 2px var(--gold)}
-.seat .acts{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
-.settings .set{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.seat{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;padding:11px;margin:8px 0;min-height:68px}
+.seat .nm{font:700 15px var(--f-display)}
+.seat.empty{border-style:dashed;color:var(--ink3)}
+.seat.mine{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.seat .acts{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.settings .set{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .settings .set:last-child{border:0}
-.settings input[type=number]{width:64px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px}
+.settings input[type=number]{width:64px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:6px 8px;font-family:var(--f-mono)}
+.settings input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px}
 
 /* game */
-.game{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.topbar{display:flex;align-items:center;gap:8px;padding:8px 10px 6px;background:rgba(0,0,0,.25);border-bottom:1px solid var(--line)}
-.score{display:flex;align-items:baseline;gap:6px;font-weight:800}
-.score .us{color:var(--us);font-size:24px}
-.score .them{color:var(--them);font-size:24px}
-.score .of{font-size:12px;color:var(--muted);font-weight:600}
-.chips{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
-.chip{background:rgba(255,255,255,.1);border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.chip .s{font-size:16px;line-height:1}
-.chip.trump{background:var(--card);color:#111}
+.game{height:100dvh;display:flex;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.side{display:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:9px 10px 7px;background:rgba(10,8,6,.45);border-bottom:1px solid var(--line)}
+.score{display:flex;align-items:baseline;gap:6px;font:800 25px/1 var(--f-display)}
+.score .us{color:var(--us)} .score .them{color:var(--them)}
+.score .of{font:700 11px var(--f-mono);color:var(--ink3)}
+.chips{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;font:700 10.5px/1.5 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.chip .s{font-size:15px;line-height:1;vertical-align:-1px}
+.chip.trump{background:linear-gradient(var(--paper),var(--paper2));color:var(--cink);border-color:transparent}
 .chip.trump.red{color:var(--red)}
-.chip.alert{background:#e2564b;color:#fff}
-.iconbtn{background:rgba(255,255,255,.1);width:36px;height:36px;border-radius:10px;font-size:18px}
-.ticker{font-size:12.5px;color:var(--muted);padding:4px 12px;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.alert{background:linear-gradient(#e0574a,#a8332a);color:#fff;border-color:transparent}
+.iconbtn{background:rgba(255,255,255,.06);border:1px solid var(--line2);width:38px;height:38px;border-radius:10px;font-size:17px;color:var(--ink2)}
+.ticker{font-size:12.5px;color:var(--ink2);padding:5px 12px;min-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.table{position:relative;flex:1;min-height:240px}
-.pl{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:34%}
+.table{position:relative;flex:1;min-height:230px}
+.pl{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:36%}
 .pl.top{top:6px;left:50%;transform:translateX(-50%)}
 .pl.left{left:6px;top:42%;transform:translateY(-50%)}
 .pl.right{right:6px;top:42%;transform:translateY(-50%)}
-.tag{background:rgba(0,0,0,.45);border-radius:10px;padding:4px 9px;font-weight:700;font-size:13px;display:flex;gap:5px;align-items:center;
-  border:2px solid transparent;max-width:120px}
+.tag{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font:700 13px var(--f-display);display:flex;gap:5px;align-items:center;max-width:130px;box-shadow:var(--sh-object)}
 .tag .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag.us{border-color:rgba(242,193,78,.55)}
-.tag.them{border-color:rgba(124,198,254,.55)}
+.tag.us{border-color:rgba(240,193,74,.45)} .tag.them{border-color:rgba(143,202,245,.45)}
 .tag.wait{animation:pulse 1.1s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.0)}50%{box-shadow:0 0 0 5px rgba(242,193,78,.45)}}
-.badge{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 5px;background:var(--card);color:#222}
-.badge.d{background:#fff}
-.badge.off{background:#e2564b;color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,193,74,0)}50%{box-shadow:0 0 0 5px rgba(240,193,74,.4)}}
+.badge{font:700 9.5px/1.4 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:1px 5px;background:linear-gradient(var(--paper),var(--paper2));color:var(--cink)}
+.badge.off{background:#c83a3a;color:#fff}
+.badge.bot{background:rgba(255,255,255,.12);color:var(--ink)}
 .backs{display:flex;height:30px}
-.back{width:20px;height:29px;border-radius:3px;margin-left:-11px;border:1px solid rgba(255,255,255,.6);
-  background:repeating-linear-gradient(45deg,#8b1e2b 0 4px,#a82a39 4px 8px)}
+.back{width:20px;height:29px;border-radius:4px;margin-left:-11px;border:1.5px solid var(--paper);box-shadow:var(--sh-object);
+  background:repeating-linear-gradient(45deg,var(--back1) 0 4px,var(--back2) 4px 8px)}
 .back:first-child{margin-left:0}
 
 .trickzone{position:absolute;left:50%;top:46%;width:0;height:0}
-.tc{position:absolute;transform:translate(-50%,-50%);transition:transform .2s}
+.tc{position:absolute;transition:transform .2s}
 .tc.p0{transform:translate(-50%,0%)}
 .tc.p1{transform:translate(-150%,-50%)}
 .tc.p2{transform:translate(-50%,-100%)}
 .tc.p3{transform:translate(50%,-50%)}
-.tc.win .card{box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.4)}
+.tc.win .card{box-shadow:0 0 0 3px var(--gold),var(--sh-lifted)}
 
 /* cards */
-.card{width:var(--cw);height:calc(var(--cw)*1.42);background:var(--card);border-radius:8px;color:#1b1b1b;position:relative;
-  box-shadow:0 3px 8px rgba(0,0,0,.35);user-select:none;flex:none}
+.card{width:var(--cw);height:calc(var(--cw)*1.42);background:linear-gradient(var(--paper),var(--paper2));border-radius:8px;color:var(--cink);position:relative;
+  box-shadow:var(--sh-object),inset 0 0 0 1px rgba(0,0,0,.06);user-select:none;flex:none}
 .card.red{color:var(--red)}
-.card .rk{position:absolute;top:4px;left:6px;font-weight:800;font-size:calc(var(--cw)*.3);line-height:1}
-.card .st{position:absolute;top:calc(var(--cw)*.34);left:6px;font-size:calc(var(--cw)*.24);line-height:1}
-.card .big{position:absolute;right:6px;bottom:4px;font-size:calc(var(--cw)*.56);line-height:1}
-.card.facedown{background:repeating-linear-gradient(45deg,#8b1e2b 0 5px,#a82a39 5px 10px);border:2px solid #fbf8f1}
-.card .tmark{position:absolute;top:-8px;right:-6px;background:var(--gold);color:#2a1d00;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px}
-.card.sm{--cw:44px}
+.card .rk{position:absolute;top:5px;left:6px;font:800 calc(var(--cw)*.3)/1 var(--f-display);letter-spacing:-.02em}
+.card .st{position:absolute;top:calc(var(--cw)*.36);left:6px;font-size:calc(var(--cw)*.24);line-height:1}
+.card .big{position:absolute;right:6px;bottom:5px;font-size:calc(var(--cw)*.56);line-height:1}
+.card.facedown{background:repeating-linear-gradient(45deg,var(--back1) 0 5px,var(--back2) 5px 10px);box-shadow:var(--sh-object),inset 0 0 0 2px var(--paper)}
+.card .tmark{position:absolute;top:-8px;right:-6px;background:linear-gradient(var(--gold),var(--gold2));color:#1a1208;font:700 9px var(--f-mono);letter-spacing:.04em;border-radius:5px;padding:2px 5px}
 
-.status{text-align:center;padding:6px 12px 2px;font-weight:600;min-height:28px}
-.timer{height:4px;background:rgba(255,255,255,.12);margin:0 16px;border-radius:2px;overflow:hidden}
-.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.status{text-align:center;padding:6px 12px 2px;font:600 15px var(--f-display);min-height:28px}
+.timer{height:3px;background:rgba(255,255,255,.1);margin:4px 18px 0;border-radius:2px;overflow:hidden}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:100%}
 .actions{padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;align-items:center}
-.actions input[type=range]{width:60%}
+.actions input[type=range]{width:58%;accent-color:var(--gold)}
+#cutlbl{font:700 15px var(--f-mono);min-width:26px;text-align:center}
 .bids{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;max-width:100%}
 .bids .btn{flex:none}
 
-.hand{display:flex;justify-content:center;gap:4px;padding:10px 6px calc(14px + env(safe-area-inset-bottom));min-height:calc(var(--cw)*1.42 + 30px)}
-.hand .card{transition:transform .12s}
-.hand .card.sel{transform:translateY(-16px);box-shadow:0 0 0 3px var(--gold),0 8px 16px rgba(0,0,0,.45)}
-.hand .card.dim{filter:brightness(.82)}
-.floating{display:flex;gap:8px;justify-content:center;padding:0 10px}
+.handbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:0 10px;flex-wrap:wrap}
+.hand{display:flex;justify-content:center;gap:5px;padding:12px 6px calc(14px + env(safe-area-inset-bottom));min-height:calc(var(--cw)*1.42 + 30px)}
+.hand .card-wrap{cursor:pointer}
+.hand .card{transition:transform .14s cubic-bezier(.18,.89,.32,1.18)}
+.hand .card.sel{transform:translateY(-16px);box-shadow:0 0 0 3px var(--gold),var(--sh-lifted)}
+.hand .card.dim{filter:brightness(.8) saturate(.85)}
+.hand .card-wrap:hover .card:not(.sel):not(.dim){transform:translateY(-4px)}
 
-/* sheet */
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.sheet .in{background:#123d2a;border-top:1px solid var(--line);width:100%;max-width:520px;max-height:86vh;overflow:auto;
-  border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.sheet h2{margin:0 0 10px;font-size:20px}
-.sheet h3{margin:16px 0 6px;font-size:15px;color:var(--gold)}
-.sheet p,.sheet li{color:#dfe8df}
+/* sheet & overlay */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;backdrop-filter:blur(2px)}
+.sheet .in{background:linear-gradient(#1c1614,#100a08);border:1px solid var(--line);width:100%;max-width:520px;max-height:86vh;overflow:auto;
+  border-radius:18px 18px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--sh-panel)}
+.sheet h2{margin:0 0 10px;font:800 22px var(--f-display);letter-spacing:-.01em}
+.sheet h3{margin:16px 0 6px;font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.sheet p,.sheet li{color:rgba(245,234,208,.85)}
 .sheet ul{padding-left:18px;margin:6px 0}
-.trickrow{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:rgba(0,0,0,.2);margin-bottom:6px}
-.trickrow .num{width:44px;font-weight:700;color:var(--muted);font-size:12px}
+.trickrow{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:6px}
+.trickrow .num{width:44px;font:700 10px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
 .trickrow .cards{display:flex;gap:4px;flex:1;flex-wrap:wrap}
-.mini{display:inline-flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:2px}
+.mini{display:inline-flex;flex-direction:column;align-items:center;font-size:10px;color:var(--ink3);gap:2px}
 .mini .card{--cw:34px}
-.mini.hl .card{box-shadow:0 0 0 3px #e2564b}
+.mini.hl .card{box-shadow:0 0 0 3px #e0574a}
 .mini.won .card{outline:2px solid var(--gold)}
 button.trickrow{width:100%;text-align:left;color:inherit}
-
-.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:15;padding:20px}
-.overlay .box{background:#123d2a;border:1px solid var(--line);border-radius:18px;padding:22px 18px;max-width:420px;width:100%;text-align:center}
-.overlay .big{font-size:28px;font-weight:800;margin:4px 0 8px}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:15;padding:20px;backdrop-filter:blur(2px)}
+.overlay .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px;max-width:420px;width:100%;text-align:center;box-shadow:var(--sh-panel)}
+.overlay .big{font:800 30px var(--f-display);letter-spacing:-.01em;margin:6px 0 8px}
 .overlay .us{color:var(--us)} .overlay .them{color:var(--them)}
 
-#toast{position:fixed;left:50%;bottom:28%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;
-  z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
-#toast.on{opacity:.95}
-.conn{position:fixed;top:0;left:0;right:0;background:#e2564b;color:#fff;text-align:center;font-size:13px;padding:4px;z-index:50}
+#toast{position:fixed;left:50%;bottom:28%;transform:translateX(-50%);background:#100a08;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:12px;
+  z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:var(--sh-panel)}
+#toast.on{opacity:1}
+.conn{position:fixed;top:0;left:0;right:0;background:#a8332a;color:#fff;text-align:center;font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px;z-index:50}
+
+/* side panel (laptops) */
+.side .panel{padding:14px 16px}
+.side h4{margin:0 0 8px;font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.bigscore{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.bigscore .n{font:800 44px/1 var(--f-display)}
+.bigscore .t{font-size:12px;color:var(--ink2);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border:0}
+.kv b{font-family:var(--f-display)}
+.loglist{overflow:auto;flex:1;min-height:0;font-size:12.5px;color:var(--ink2)}
+.loglist p{margin:0 0 6px}
+.loglist p:first-child{color:var(--ink)}
+
+@media (min-width:900px){
+  :root{--cw:86px}
+  #app{max-width:1240px;padding:0 18px}
+  .home,.lobby{max-width:480px;margin:0 auto;width:100%}
+  .game{gap:18px;padding:16px 0}
+  .main{background:radial-gradient(ellipse at 50% 42%,rgba(40,100,72,.55),rgba(14,42,31,.2) 70%);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh-panel)}
+  .side{display:flex;flex-direction:column;gap:12px;width:300px;flex:none;min-height:0}
+  .side .grow{flex:1;display:flex;flex-direction:column;min-height:0}
+  .topbar{padding:12px 16px;background:rgba(10,8,6,.35)}
+  .topbar .score{display:none}
+  .table{min-height:360px}
+  .pl.left{left:24px} .pl.right{right:24px} .pl.top{top:18px}
+  .tag{font-size:15px;padding:7px 12px;max-width:200px}
+  .backs{height:44px} .back{width:30px;height:43px;margin-left:-17px}
+  .status{font-size:17px}
+  .hand{gap:10px;padding-bottom:22px}
+  .tc.p0{transform:translate(-50%,12%)} .tc.p2{transform:translate(-50%,-112%)}
+  .tc.p1{transform:translate(-165%,-50%)} .tc.p3{transform:translate(65%,-50%)}
+  .sheet{align-items:center}
+  .sheet .in{border-radius:18px;max-width:560px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 </head>
@@ -322,12 +377,25 @@ button.trickrow{width:100%;text-align:left;color:inherit}
   function afterTrumpChosen(st) {
     const h = st.hand;
     if (!h.bidding) {
-      h.bidding = { team: teamOf(st.dealer), acted: {}, high: null };
+      h.bidding = { acted: {}, high: null };
       st.phase = 'bidding';
+      openWindow(st, 'bidding', [0, 1, 2, 3]);
       return;
     }
     // bid winner has chosen
     afterBidding(st);
+  }
+
+  function endBidding(st) {
+    const h = st.hand, b = h.bidding;
+    h.window = null;
+    if (b.high) {
+      h.bid = b.high;
+      h.trumpChooser = b.high.seat;
+      h.trumpCard = null; h.trumpSuit = null; h.trumpSetter = null;
+      st.phase = 'trump';
+      log(st, `${name(st, b.high.seat)} wins the call at ${b.high.value} and picks trump.`);
+    } else afterBidding(st);
   }
 
   function afterBidding(st) {
@@ -386,6 +454,21 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     const leader = h.special ? h.special.seat : next(h.trumpSetter);
     h.trick = { leader, cards: [] };
     h.turn = leader;
+  }
+
+  // the suit that backs a Jodi call of value v (optionally in a named suit), or null if the call is false
+  function jodiSuit(h, seat, v, suit) {
+    const used = h.jodis.filter(j => j.seat === seat && j.usedSuit).map(j => j.usedSuit);
+    const dealt = h.dealt[seat];
+    const has = (s, r) => dealt.includes(r + s);
+    for (const s of SUITS) {
+      if (used.includes(s)) continue;
+      if (suit && s !== suit) continue;
+      const isT = s === h.trumpSuit;
+      const kq = has(s, 'K') && has(s, 'Q'), jkq = kq && has(s, 'J');
+      if ((v === 20 && !isT && kq) || (v === 30 && !isT && jkq) || (v === 40 && isT && kq) || (v === 50 && isT && jkq)) return s;
+    }
+    return null;
   }
 
   function teamJodi(h, t) {
@@ -559,6 +642,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         }
         if (a.last) {
           if (h.bid) return err('A caller has to pick a card from hand.');
+          if (new Set(h.hands[seat].map(suitOf)).size !== 4) return err('Last card is only allowed when your four cards are all different suits.');
           h.trumpSetter = seat; h.trumpCard = 'LAST'; h.trumpSuit = null;
           log(st, `${name(st, seat)} takes "last card" for trump.`);
         } else {
@@ -573,28 +657,20 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       case 'pass': {
         if (st.phase !== 'bidding') return err('No calling now.');
         const b = h.bidding;
-        if (teamOf(seat) !== b.team) return err('Your team cannot call now.');
-        if (b.acted[seat]) return err('You already passed.');
+        if (b.acted[seat]) return err(b.high && b.high.seat === seat ? 'You have the top call.' : 'You already passed.');
         if (a.type === 'pass') {
           b.acted[seat] = true;
           log(st, `${name(st, seat)} passes.`);
-          const mates = [0, 1, 2, 3].filter(s => teamOf(s) === b.team);
-          if (mates.every(s => b.acted[s])) {
-            if (b.high) {
-              h.bid = b.high;
-              h.trumpChooser = b.high.seat;
-              h.trumpCard = null; h.trumpSuit = null; h.trumpSetter = null;
-              st.phase = 'trump';
-              log(st, `${name(st, b.high.seat)} wins the call at ${b.high.value} and picks trump.`);
-            } else afterBidding(st);
-          }
+          if ([0, 1, 2, 3].every(x => b.acted[x])) endBidding(st);
           return;
         }
         const min = b.high ? b.high.value : 0;
         if (!BIDS.includes(a.value) || a.value <= min) return err('Call must be higher.');
         b.high = { seat, value: a.value };
-        b.team = 1 - b.team; b.acted = {};
+        b.acted = { [seat]: true };
+        h.window.deadline = E.now() + st.config.windowSecs * 1000;
         log(st, `${name(st, seat)} calls ${a.value}.`);
+        if (a.value === BIDS[BIDS.length - 1]) endBidding(st);
         return;
       }
       case 'blind':
@@ -667,18 +743,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         const v = a.value;
         if (![20, 30, 40, 50].includes(v)) return err('Bad Jodi value.');
         const suit = v === 20 && a.suit ? a.suit : null;
-        const used = h.jodis.filter(j => j.seat === seat && j.usedSuit).map(j => j.usedSuit);
-        const dealt = h.dealt[seat];
-        const has = (s, r) => dealt.includes(r + s);
-        let usedSuit = null;
-        for (const s of SUITS) {
-          if (used.includes(s)) continue;
-          if (suit && s !== suit) continue;
-          const isT = s === h.trumpSuit;
-          const kq = has(s, 'K') && has(s, 'Q'), jkq = kq && has(s, 'J');
-          const ok = (v === 20 && !isT && kq) || (v === 30 && !isT && jkq) || (v === 40 && isT && kq) || (v === 50 && isT && jkq);
-          if (ok) { usedSuit = s; break; }
-        }
+        const usedSuit = jodiSuit(h, seat, v, suit);
         h.jodis.push({ seat, value: v, suit, valid: !!usedSuit, usedSuit, trick: h.tricks.length });
         log(st, `${name(st, seat)} calls Jodi ${v}${suit ? ' in ' + suitName(suit) : ''}.`);
         return;
@@ -739,7 +804,8 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         if (w.kind === 'blind' || w.kind === 'thunee') {
           w.eligible.forEach(s => { if (!w.answers[s]) { w.answers[s] = 'no'; w.order.push(s); } });
           resolveSpecialWindow(st);
-        } else if (w.kind === 'last') closeLastWindow(st);
+        } else if (w.kind === 'bidding') endBidding(st);
+        else if (w.kind === 'last') closeLastWindow(st);
         else if (w.kind === 'review') endHand(st, scoreNormal(st));
         return;
       }
@@ -769,7 +835,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     switch (st.phase) {
       case 'cut': return [h.cutter];
       case 'trump': return [h.trumpChooser];
-      case 'bidding': return [0, 1, 2, 3].filter(s => teamOf(s) === h.bidding.team && !h.bidding.acted[s]);
+      case 'bidding': return [0, 1, 2, 3].filter(s => !h.bidding.acted[s]);
       case 'blind': case 'thunee': case 'review':
         return h.window ? h.window.eligible.filter(s => !h.window.answers[s]) : [];
       case 'play':
@@ -809,7 +875,8 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     if (me === h.trumpSetter && h.trumpCard === 'LAST') v.trumpLastMine = true;
     v.trumpCardPlayed = h.trumpCard && h.trumpCard !== 'LAST' && h.trumpSetter !== null && !h.hands[h.trumpSetter].includes(h.trumpCard);
     v.revealedTrumpCard = h.trumpRevealed && !h.special && h.trumpCard !== 'LAST' ? h.trumpCard : null;
-    if (h.bidding) v.bidding = { team: h.bidding.team, high: h.bidding.high, acted: h.bidding.acted };
+    if (h.bidding) v.bidding = { high: h.bidding.high, acted: h.bidding.acted };
+    v.canLast = st.phase === 'trump' && me === h.trumpChooser && !h.bid && new Set(mine.map(suitOf)).size === 4;
     if (h.window) v.window = { kind: h.window.kind, eligible: h.window.eligible, answered: Object.keys(h.window.answers).map(Number), deadline: h.window.deadline, options: h.window.options || null, myAnswer: h.window.answers[me] || null };
     v.trick = h.trick ? { leader: h.trick.leader, cards: h.trick.cards, winner: h.trick.winner } : null;
     v.turn = h.turn; v.pendingCollect = h.pendingCollect;
@@ -818,6 +885,12 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     v.tricks = cfg.showHistory ? h.tricks.map(t => ({ leader: t.leader, cards: t.cards, winner: t.winner })) : h.tricks.map(t => ({ winner: t.winner }));
     v.jodis = h.jodis.map(j => ({ seat: j.seat, value: j.value, suit: j.suit, caught: !!j.caught }));
     v.jodiOpen = !!(h.jodiWin && h.jodiWin.team === teamOf(me) && !h.special && (st.phase === 'play' || st.phase === 'review'));
+    if (v.jodiOpen) {
+      // which calls my own cards back up, so the app can warn before a false call
+      v.jodiOk = {};
+      for (const val of [20, 30, 40, 50]) v.jodiOk[val] = !!jodiSuit(h, me, val, null);
+      for (const su of SUITS) v.jodiOk['20' + su] = !!jodiSuit(h, me, 20, su);
+    }
     v.lastCall = h.lastCall;
     v.canRedeal = st.phase === 'trump' && me === h.trumpChooser && !h.bid && canRedeal(mine);
     if (st.phase === 'handOver' || st.phase === 'gameOver') v.points = h.points;
@@ -916,7 +989,9 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       case 'bidding': {
         const hand = h.hands[me];
         const best = Math.max(...SUITS.map(s => suitScore(hand, s)));
-        const min = h.bidding.high ? h.bidding.high.value : 0;
+        const hi = h.bidding.high;
+        if (hi && teamOf(hi.seat) === teamOf(me)) return { type: 'pass' };
+        const min = hi ? hi.value : 0;
         const cap = best >= 8 ? 40 : best >= 6.5 ? 20 : 0;
         const nb = BIDS.find(b => b > min);
         if (nb && nb <= cap) return { type: 'bid', value: nb };
@@ -980,7 +1055,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     if (params.get('peerhost')) Object.assign(o, { host: params.get('peerhost'), port: +params.get('peerport') || 9000, path: params.get('peerpath') || '/', secure: false });
     return o;
   };
-  const VERSION = '4 · 8 Dec · relay';
+  const VERSION = '6 · 8 Dec';
   const PLACEHOLDER = ['Nikita', 'Donovan', 'Seth', 'Dane', 'Tau', 'Greg', 'Rasika', 'Nikhil', 'Warren', 'Soham', 'Segun', 'Lauren'][Math.floor(Math.random() * 12)];
   const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
   const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
@@ -1104,7 +1179,19 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       this.conns.forEach(r => r.conn.send({ t: 'ping' }));
       const before = JSON.stringify(this.seats.map(x => x && x.online));
       this.markOnline();
-      if (JSON.stringify(this.seats.map(x => x && x.online)) !== before) this.publish(true);
+      let botified = false;
+      this.seats.forEach((x, i) => {
+        if (!x || x.bot || x.online) { if (x) x.offSince = null; return; }
+        x.offSince = x.offSince || now;
+        if (!this.state && now - x.offSince > 30000) this.seats[i] = null;
+        if (this.state && now - x.offSince > 20000) {
+          x.bot = true; x.wasHuman = true; x.offSince = null;
+          this.state.players[i].bot = true; botified = true;
+          UI.toast(`${x.name} disconnected. A bot is playing for them until they're back.`);
+        }
+      });
+      if (botified) this.publish();
+      else if (JSON.stringify(this.seats.map(x => x && x.online)) !== before) this.publish(true);
     },
 
     markOnline() {
@@ -1124,6 +1211,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
           this.seats[seat].name = this.state ? this.seats[seat].name : name;
           if (this.state && this.state.players[seat].bot && this.seats[seat].wasHuman) {
             this.state.players[seat].bot = false; this.seats[seat].bot = false;
+            UI.toast(`${this.seats[seat].name} is back.`);
           }
         } else if (!this.state) {
           seat = this.seats.findIndex(s => !s);
@@ -1141,6 +1229,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         return;
       }
       const seat = this.seats.findIndex(s => s && !s.bot && s.token === rec.token);
+      if (m.t === 'leave') { this.leave(rec.token); rec.token = null; return; }
       if (m.t === 'sit') this.sit(rec.token, m.seat);
       else if (m.t === 'act' && seat >= 0) this.act(seat, m.a, rec);
     },
@@ -1150,6 +1239,17 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       const from = this.seats.findIndex(s => s && s.token === token);
       if (from < 0) return;
       this.seats[to] = this.seats[from]; this.seats[from] = null;
+      this.publish();
+    },
+    leave(token) {
+      const i = this.seats.findIndex(s => s && !s.bot && s.token === token);
+      if (i < 0) return;
+      if (!this.state) this.seats[i] = null;
+      else {
+        this.seats[i].bot = true; this.seats[i].wasHuman = true; this.seats[i].online = false;
+        this.state.players[i].bot = true;
+        UI.toast(`${this.seats[i].name} left. A bot is playing for them.`);
+      }
       this.publish();
     },
     addBot(i) {
@@ -1273,7 +1373,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         onClose: () => this.reconnect(),
         onError: e => {
           if (e === 'room') {
-            if (!UI.lobby) { try { sessionStorage.setItem('thunee-msg', `No room ${this.code} is open. Check the code, and that the host still has the room on screen.`); } catch (e) { } this.leave(); }
+            if (!UI.lobby) { try { sessionStorage.setItem('thunee-msg', `No room ${this.code} is open. Check the code, and that the host still has the room on screen.`); } catch (e) { } this.leave(true); }
             else this.reconnect();
           }
         }
@@ -1293,11 +1393,14 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       else if (m.t === 'err') UI.toast(m.msg);
     },
     send(m) { if (this.conn) this.conn.send(m); else UI.toast('Reconnecting…'); },
-    leave() {
+    leave(silent) {
+      if (!silent && this.conn) this.conn.send({ t: 'leave' });
       this.active = false;
-      try { this.t && this.t.destroy(); } catch (e) { }
       store.del('thunee-join');
-      location.href = location.pathname + (DEV ? '?local=1' : '');
+      setTimeout(() => {
+        try { this.t && this.t.destroy(); } catch (e) { }
+        location.href = location.pathname + (DEV ? '?local=1' : '');
+      }, silent ? 0 : 400);
     }
   };
 
@@ -1312,7 +1415,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
   const UI = {
     name: store.get('thunee-name', ''),
     screen: 'home', lobby: null, view: null, offset: 0, connected: false,
-    sel: null, sheet: null, cutN: 12, lastSeq: -1, toastT: null,
+    sel: null, sheet: null, cutN: 12, lastSeq: -1, toastT: null, sortOn: store.get('thunee-sort', false),
 
     toast(msg) {
       const t = $('#toast'); t.textContent = msg; t.classList.add('on');
@@ -1332,7 +1435,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       if (!Host.active && !Client.active) { this.screen = 'home'; app.innerHTML = this.homeHTML(); return; }
       if (!this.lobby) {
         const secs = Client.startedAt ? Math.round((Date.now() - Client.startedAt) / 1000) : 0;
-        const stuck = secs >= 15 ? `<div class="card-panel small"><b>Still not connected after ${secs}s.</b><br>${this.connErr === 'peer-unavailable' ? 'No room with that code is open. Check the code, and that the host still has the room on screen.' : this.connStage && this.connStage.startsWith('Found') ? 'The game server knows the room, but this phone can\'t reach the host\'s phone directly.' : 'This phone can\'t reach the game server.'}${this.connErr ? `<br><span class="muted">Error: ${esc(this.connErr)}</span>` : ''}<br><span class="muted">${esc(navigator.userAgent.slice(0, 120))}</span></div>` : '';
+        const stuck = secs >= 15 ? `<div class="panel small"><b>Still not connected after ${secs}s.</b><br>${this.connErr === 'peer-unavailable' ? 'No room with that code is open. Check the code, and that the host still has the room on screen.' : this.connStage && this.connStage.startsWith('Found') ? 'The game server knows the room, but this phone can\'t reach the host\'s phone directly.' : 'This phone can\'t reach the game server.'}${this.connErr ? `<br><span class="muted">Error: ${esc(this.connErr)}</span>` : ''}<br><span class="muted">${esc(navigator.userAgent.slice(0, 120))}</span></div>` : '';
         app.innerHTML = `<div class="stack home"><div class="logo"><h1>Thunee</h1></div><p class="muted" style="text-align:center">Room ${esc(Client.code || Host.code)}<br>${esc(this.connStage || 'Connecting…')}</p>${stuck}<button class="btn ghost" data-a="leave">Cancel</button></div>`;
         return;
       }
@@ -1348,17 +1451,17 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       const resume = saved && saved.state && Date.now() - saved.at < 12 * 3600e3;
       const prefill = (params.get('room') || '').toUpperCase();
       return `<div class="stack home">
-        <div class="logo"><h1>Thunee</h1><div class="suits">♠<span class="r">♥</span>♣<span class="r">♦</span></div></div>
-        <div class="field"><label>Your name</label><input id="nm" maxlength="16" value="${esc(this.name)}" placeholder="e.g. ${PLACEHOLDER}" autocomplete="off"></div>
-        <div class="card-panel stack">
-          <div class="field"><label>Join a room</label><input id="code" class="code-input" maxlength="4" value="${esc(prefill)}" placeholder="CODE" autocomplete="off"></div>
-          <button class="btn" data-a="join">Join game</button>
+        <div class="logo"><h1>Thunee</h1><div class="sub">The Durban card game, with your mates</div><div class="suits">♠<span class="r">♥</span>♣<span class="r">♦</span></div></div>
+        <div class="panel stack">
+          <div class="field"><label>Your name</label><input id="nm" maxlength="16" value="${esc(this.name)}" placeholder="e.g. ${PLACEHOLDER}" autocomplete="off"></div>
+          <button class="btn" data-a="host">Host a game</button>
+          ${resume ? `<button class="btn ghost" data-a="resume">Resume hosting room ${esc(saved.code)}</button>` : ''}
+          <div class="divider">or join</div>
+          <div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><input id="code" class="code-input" maxlength="4" value="${esc(prefill)}" placeholder="CODE" autocomplete="off"></div>
+          <button class="btn ghost" data-a="join">Join</button></div>
         </div>
-        <button class="btn ghost" data-a="host">Host a new room</button>
-        ${resume ? `<button class="btn ghost" data-a="resume">Resume hosting room ${esc(saved.code)}</button>` : ''}
-        <button class="btn ghost small" data-a="rules">How to play &amp; house rules</button>
-        <p class="muted small" style="text-align:center">Host keeps their screen on: the game runs on the host's phone.</p>
-        <p class="muted small" style="text-align:center;opacity:.6">Version ${VERSION}</p>
+        <div class="row center"><button class="btn ghost mono" data-a="rules">Rules</button></div>
+        <p class="foot">The host keeps their screen on · v${VERSION}</p>
       </div>`;
     },
 
@@ -1377,14 +1480,14 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       const c = l.config;
       const link = location.origin + location.pathname + '?room=' + l.code + (DEV ? '&local=1' : '');
       return `<div class="stack lobby">
-        <div class="roomcode"><div class="muted small">ROOM CODE</div><div class="code">${esc(l.code)}</div>
+        <div class="roomcode"><div class="label">Room code</div><div class="code">${esc(l.code)}</div>
           <div class="row center"><button class="btn ghost small" data-a="share" data-link="${esc(link)}">Share invite link</button></div></div>
         <div class="teams">
           <div class="team"><h3 style="color:var(--us)">Team A</h3>${seat(0)}${seat(2)}</div>
           <div class="team"><h3 style="color:var(--them)">Team B</h3>${seat(1)}${seat(3)}</div>
         </div>
         <p class="muted small" style="margin:0">Partners sit opposite each other. Tap an empty seat to move.</p>
-        ${isHost ? `<div class="card-panel settings">
+        ${isHost ? `<div class="panel settings">
           <div class="set"><span>Balls to win</span><input type="number" min="1" max="50" data-cfg="target" value="${c.target}"></div>
           <div class="set"><span>Balls to win after a Khanaak</span><input type="number" min="1" max="50" data-cfg="khanaakTarget" value="${c.khanaakTarget}"></div>
           <div class="set"><span>Blind Thunee / Royals</span><input type="checkbox" data-cfg="blindEnabled" ${c.blindEnabled ? 'checked' : ''}></div>
@@ -1394,7 +1497,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         <button class="btn" data-a="start" ${l.seats.some(s => !s) ? 'disabled' : ''}>Start game</button>`
           : l.you < 0 ? `<p class="muted" style="text-align:center">All four seats are taken${l.started ? ' and a game is running' : ''}. Ask the host to remove a bot to free a seat.</p>`
           : `<p class="muted" style="text-align:center">Waiting for the host to start…</p>`}
-        <div class="row center"><button class="btn ghost small" data-a="rules">Rules</button><button class="btn ghost small" data-a="leave">Leave</button></div>
+        <div class="row center"><button class="btn ghost mono" data-a="rules">Rules</button><button class="btn ghost mono" data-a="leave">Leave</button></div>
       </div>`;
     },
 
@@ -1409,7 +1512,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         s === v.dealer ? '<span class="badge d">D</span>' : '',
         s === v.trumpSetter && !v.special ? '<span class="badge">T</span>' : '',
         v.special && v.special.seat === s ? `<span class="badge">${v.special.type === 'royals' ? 'R' : 'TH'}</span>` : '',
-        lob[s] && !lob[s].online ? '<span class="badge off">offline</span>' : ''
+        v.players[s].bot ? '<span class="badge bot">bot</span>' : lob[s] && !lob[s].online ? '<span class="badge off">offline</span>' : ''
       ].join('');
       const player = (r, pos) => {
         const s = seatAt(r);
@@ -1437,7 +1540,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       const last = v.log.slice(-1)[0];
 
       const myTurn = v.phase === 'play' && v.turn === me && !v.window && !v.pendingCollect;
-      const handHTML = v.hand.map((h, i) => {
+      const handHTML = this.sortedHand(v).map((h, i) => {
         if (!h.card) return `<div class="card facedown"></div>`;
         const isTrumpCard = v.myTrumpCard === h.card;
         const dim = v.phase === 'play' && !myTurn;
@@ -1445,7 +1548,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       }).join('');
       const timer = v.window && (!v.window.myAnswer && v.window.eligible.includes(me)) ? `<div class="timer"><i id="timerbar" data-deadline="${v.window.deadline}" data-total="${v.config.windowSecs * 1000}"></i></div>` : '';
 
-      return `<div class="game">
+      return `<div class="game"><div class="main">
         <div class="topbar">
           <div class="score"><span class="us">${v.balls[myT]}</span><span class="of">–</span><span class="them">${v.balls[1 - myT]}</span><span class="of">/ ${v.target}</span></div>
           <div class="chips">${chips.join('')}</div>
@@ -1459,8 +1562,10 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         <div class="status">${this.statusHTML(v)}</div>
         ${timer}
         <div class="actions">${this.actionsHTML(v)}</div>
-        <div class="floating">${this.floatingHTML(v)}</div>
+        <div class="handbar">${this.floatingHTML(v)}</div>
         <div class="hand">${handHTML}</div>
+        </div>
+        ${this.sideHTML(v)}
         ${this.overlayHTML(v)}
       </div>`;
     },
@@ -1475,8 +1580,9 @@ button.trickrow{width:100%;text-align:left;color:inherit}
           return `${nm(v.trumpChooser)} is choosing trump.`;
         case 'bidding': {
           const hi = v.bidding.high;
-          if (w.includes(me)) return hi ? `${nm(hi.seat)} called ${hi.value}. Raise or pass?` : 'Call to take trump, or pass.';
-          return `Waiting for ${w.map(nm).join(' & ')} to call or pass.`;
+          if (hi && hi.seat === me) return `You called ${hi.value}. Anyone raising?`;
+          if (w.includes(me)) return hi ? `${nm(hi.seat)} called ${hi.value}. Raise or pass?` : 'Anyone calling for trump? Call or pass.';
+          return hi ? `${nm(hi.seat)} called ${hi.value}. Waiting for others…` : 'Waiting for others to call or pass…';
         }
         case 'blind': return v.window && v.window.myAnswer ? 'Waiting for others…' : 'Blind Thunee or Blind Royals on these four cards?';
         case 'thunee': return v.window && v.window.myAnswer ? 'Waiting for others…' : 'Anyone calling Thunee or Royals?';
@@ -1500,7 +1606,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         case 'trump':
           if (v.trumpChooser !== me) return '';
           return `<button class="btn small" data-a="settrump" ${this.sel ? '' : 'disabled'}>Set trump</button>
-            ${v.bid ? '' : '<button class="btn ghost small" data-a="lastcard">Last card</button>'}
+            ${v.canLast ? '<button class="btn ghost small" data-a="lastcard">Last card</button>' : ''}
             ${v.canRedeal ? '<button class="btn ghost small" data-a="redeal">Throw in</button>' : ''}`;
         case 'bidding': {
           if (!v.waiting.includes(me)) return '';
@@ -1529,8 +1635,9 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     },
 
     floatingHTML(v) {
-      if (v.phase !== 'play' && v.phase !== 'review') return '';
       const b = [];
+      if (v.hand && v.hand.length > 1) b.push(`<button class="btn ghost mono ${this.sortOn ? 'on' : ''}" data-a="sort">${this.sortOn ? 'Sorted ✓' : 'Sort cards'}</button>`);
+      if (v.phase !== 'play' && v.phase !== 'review') return b.join('');
       if (v.jodiOpen) b.push('<button class="btn small" data-a="jodi">Call Jodi</button>');
       const any = v.trickCount > 0 || (v.trick && v.trick.cards.length) || v.jodis.some(j => v.players[j.seat].team !== v.me % 2);
       if (any) b.push('<button class="btn danger small" data-a="catch">Catch!</button>');
@@ -1557,6 +1664,54 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         <button class="btn" data-a="next">Deal next hand</button></div></div>`;
     },
 
+    sortedHand(v) {
+      if (!this.sortOn) return v.hand;
+      const royal = v.special && v.special.type === 'royals';
+      const suits = ['S', 'H', 'C', 'D'];
+      const order = v.trumpSuit ? [v.trumpSuit].concat(suits.filter(x => x !== v.trumpSuit)) : suits;
+      const known = v.hand.filter(h => h.card).sort((a, b) =>
+        order.indexOf(a.card[1]) - order.indexOf(b.card[1]) || T.strength(b.card, royal) - T.strength(a.card, royal));
+      return known.concat(v.hand.filter(h => !h.card));
+    },
+
+    // why playing card c would break the rules, or null if it's fine
+    illegalReason(v, c) {
+      const tr = v.trick;
+      if (!tr || !tr.cards.length) return null;
+      const led = tr.cards[0].card[1];
+      const hand = v.hand.filter(h => h.card).map(h => h.card);
+      if (c[1] !== led && hand.some(x => x[1] === led))
+        return `You have ${T.suitName(led).toLowerCase()} in your hand, so you must follow suit. Playing ${T.cardName(c)} instead is a renege.`;
+      const tS = v.trumpSuit, royal = v.special && v.special.type === 'royals';
+      if (tS && c[1] === tS && led !== tS) {
+        const top = tr.cards.filter(pc => pc.card[1] === tS).reduce((m, pc) => Math.max(m, T.strength(pc.card, royal)), -1);
+        if (top >= 0 && T.strength(c, royal) < top && hand.some(x => x[1] !== tS))
+          return `${T.cardName(c)} cuts lower than the trump already played, and you still hold other suits. That's an undercut.`;
+      }
+      return null;
+    },
+
+    sideHTML(v) {
+      const myT = v.me % 2, nm = s => esc(v.players[s].name);
+      const team = t => [0, 1, 2, 3].filter(s => s % 2 === t).map(s => esc(v.players[s].name)).join(' & ');
+      const kv = [];
+      kv.push(['Dealer', nm(v.dealer)]);
+      if (v.special) kv.push([v.special.type === 'royals' ? 'Royals' : 'Thunee', nm(v.special.seat) + (v.special.blind ? ' (blind)' : '')]);
+      if (v.trumpSuit) kv.push(['Trump', `<span style="color:${'HD'.includes(v.trumpSuit) ? '#ff8a7a' : 'inherit'}">${T.SYM[v.trumpSuit]} ${T.suitName(v.trumpSuit)}</span>${v.trumpRevealed ? '' : ' (only you know)'}`]);
+      const call = v.bid || (v.bidding && v.bidding.high);
+      if (call) kv.push(['Call', `${call.value} by ${nm(call.seat)}`]);
+      v.jodis.forEach(j => kv.push(['Jodi', `${j.value}${j.suit ? ' ' + T.SYM[j.suit] : ''} by ${nm(j.seat)}`]));
+      if (v.phase === 'play' || v.phase === 'review') kv.push(['Hands won', `${v.won[myT]} – ${v.won[1 - myT]}`]);
+      return `<aside class="side">
+        <div class="panel"><div class="bigscore">
+          <div><div class="n" style="color:var(--us)">${v.balls[myT]}</div><div class="t">${team(myT)}</div></div>
+          <div><div class="n" style="color:var(--them)">${v.balls[1 - myT]}</div><div class="t">${team(1 - myT)}</div></div>
+        </div><div class="foot" style="margin-top:8px">First to ${v.target} balls</div></div>
+        <div class="panel"><h4>Hand ${v.handNo}</h4>${kv.map(([k, x]) => `<div class="kv"><span class="muted">${k}</span><b>${x}</b></div>`).join('')}</div>
+        <div class="panel grow"><h4>Game log</h4><div class="loglist">${v.log.slice().reverse().map(l => `<p>${esc(l.msg)}</p>`).join('')}</div></div>
+      </aside>`;
+    },
+
     // ---------- sheets ----------
     renderSheet() {
       const el = $('#sheet');
@@ -1571,7 +1726,11 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       else if (s.kind === 'log') html = `<h2>Game log</h2>${v.log.slice().reverse().map(l => `<p class="small">${esc(l.msg)}</p>`).join('')}`;
       else if (s.kind === 'jodi') html = this.jodiHTML(v);
       else if (s.kind === 'catch') html = this.catchHTML(v);
-      el.innerHTML = `<div class="in">${html}<div class="row center" style="margin-top:14px"><button class="btn ghost" data-a="close">Close</button></div></div>`;
+      else if (s.kind === 'warn') html = `<h2>Are you sure?</h2><p>${esc(s.reason)}</p><p class="small muted">You can still play it. If an opponent catches you, they get ${v.config.penalty} balls.</p>
+        <div class="row"><button class="btn danger" data-a="playanyway">Play ${T.cardName(s.card)} anyway</button></div>`;
+      else if (s.kind === 'warnjodi') html = `<h2>Are you sure?</h2><p>Your cards don't make a Jodi ${s.value}${s.suit ? ' in ' + T.suitName(s.suit).toLowerCase() : ''}.</p><p class="small muted">You can still call it. If an opponent catches it, they get ${v.config.penalty} balls.</p>
+        <div class="row"><button class="btn danger" data-a="jodianyway">Call Jodi ${s.value} anyway</button></div>`;
+      el.innerHTML = `<div class="in">${html}<div class="row center" style="margin-top:14px"><button class="btn ghost" data-a="close">${s.kind.startsWith('warn') ? 'Cancel' : 'Close'}</button></div></div>`;
     },
 
     menuHTML(v) {
@@ -1653,7 +1812,10 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         case 'leave':
           if (Host.active && !confirm('Leave? The game runs on your phone, so it stops for everyone.')) return;
           if (Host.active) { store.del('thunee-host'); location.href = location.pathname + (DEV ? '?local=1' : ''); }
-          else Client.leave();
+          else {
+            if (this.view && !confirm('Leave the game? A bot will play your cards.')) return;
+            Client.leave();
+          }
           break;
         case 'sit': if (Host.active) Host.sit(myToken, +el.dataset.i); else Client.send({ t: 'sit', seat: +el.dataset.i }); break;
         case 'bot': Host.addBot(+el.dataset.i); break;
@@ -1669,7 +1831,11 @@ button.trickrow{width:100%;text-align:left;color:inherit}
           const c = el.dataset.c;
           if (v.phase === 'trump' && v.trumpChooser === v.me) { this.sel = this.sel === c ? null : c; this.render(); return; }
           if (v.phase === 'play' && v.turn === v.me && !v.window && !v.pendingCollect) {
-            if (this.sel === c) { this.sel = null; sendAct({ type: 'play', card: c }); }
+            if (this.sel === c) {
+              const why = this.illegalReason(v, c);
+              if (why) { this.sheet = { kind: 'warn', card: c, reason: why }; this.renderSheet(); return; }
+              this.sel = null; sendAct({ type: 'play', card: c });
+            }
             else { this.sel = c; this.render(); }
             return;
           }
@@ -1698,9 +1864,15 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         case 'jsuit': this.sheet.suit = el.dataset.k; this.renderSheet(); break;
         case 'jodicall': {
           const val = +el.dataset.v;
-          sendAct({ type: 'jodi', value: val, suit: val === 20 && this.sheet.suit ? this.sheet.suit : undefined });
+          const suit = val === 20 && this.sheet.suit ? this.sheet.suit : undefined;
+          const ok = v.jodiOk ? v.jodiOk[suit ? '20' + suit : val] : true;
+          if (!ok) { this.sheet = { kind: 'warnjodi', value: val, suit }; this.renderSheet(); return; }
+          sendAct({ type: 'jodi', value: val, suit });
           this.sheet = null; this.renderSheet(); break;
         }
+        case 'jodianyway': sendAct({ type: 'jodi', value: this.sheet.value, suit: this.sheet.suit }); this.sheet = null; this.renderSheet(); break;
+        case 'playanyway': { const c = this.sheet.card; this.sheet = null; this.sel = null; this.renderSheet(); sendAct({ type: 'play', card: c }); break; }
+        case 'sort': this.sortOn = !this.sortOn; store.set('thunee-sort', this.sortOn); this.render(); break;
         case 'catch': this.sheet = { kind: 'catch', target: null, trick: null }; this.renderSheet(); break;
         case 'catchwho': this.sheet.target = +el.dataset.i; this.renderSheet(); break;
         case 'catchtrick': this.sheet.trick = +el.dataset.i; this.renderSheet(); break;
@@ -1739,9 +1911,9 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     <h3>Dealing and trump</h3><ul>
       <li>The first black Jack dealt decides the first dealer.</li>
       <li>The player on the dealer's right cuts and picks how many cards to cut (or declines).</li>
-      <li>Everyone gets 4 cards. The player on the dealer's <b>left</b> picks trump by putting one card face down, or takes "last card" (their 6th card sets trump).</li>
+      <li>Everyone gets 4 cards. The player on the dealer's <b>left</b> picks trump by putting one card face down, or, if their four cards are all different suits, takes "last card" (their 6th card sets trump).</li>
       <li>If that player's 4 cards are a King or Queen of each suit (at most two Kings), they can throw in for a redeal.</li>
-      <li>The dealer's team may call (10, 20 … 100, 104) to take trump. The other team can call higher, and so on. Partners can't call over each other. The top caller picks a new trump card from their hand.</li>
+      <li>Anyone can call (10, 20 … 100, 104) to take trump, including over their partner. Each call must be higher. Calling ends when everyone else passes or the timer runs out. The top caller picks a new trump card from their hand.</li>
       <li>Then 2 more cards each. If the counting team holds no trumps, it's a redeal.</li>
       <li>The same dealer keeps dealing while their team is behind on balls. Otherwise the deal moves to the left.</li>
     </ul>
@@ -1749,7 +1921,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       <li>The player left of the trump maker leads. Play goes clockwise. Trump is revealed after the first card.</li>
       <li>Follow suit if you can. If you can't, play anything, including a trump to cut.</li>
       <li>Don't cut lower than an earlier cut unless you hold only trumps.</li>
-      <li>The app lets you break these rules. Opponents can catch you with the <b>Catch!</b> button: a correct catch wins ${c.penalty} balls, a wrong catch gives ${c.penalty} balls to the accused.</li>
+      <li>The app warns you if a card breaks these rules or your Jodi call isn't backed by your cards, but lets you go ahead. Opponents can catch you with the <b>Catch!</b> button: a correct catch wins ${c.penalty} balls, a wrong catch gives ${c.penalty} balls to the accused.</li>
     </ul>
     <h3>Scoring a normal hand</h3><ul>
       <li>The team without trump is the counting team and needs 105.</li>
