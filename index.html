@@ -964,12 +964,23 @@ button.trickrow{width:100%;text-align:left;color:inherit}
   const params = new URLSearchParams(location.search);
   const DEV = params.get('local') === '1';
   const PREFIX = 'thunee-rb-';
+  // Relay (TURN) servers from the Metered dashboard: used when phones can't reach each other directly.
+  const METERED_USER = '6e1928846eb4dd75cb3e5e0d', METERED_PASS = '2/w2mmx94n2YGbjP';
+  const ICE = [
+    { urls: 'stun:stun.relay.metered.ca:80' },
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'turn:global.relay.metered.ca:80', username: METERED_USER, credential: METERED_PASS },
+    { urls: 'turn:global.relay.metered.ca:80?transport=tcp', username: METERED_USER, credential: METERED_PASS },
+    { urls: 'turn:global.relay.metered.ca:443', username: METERED_USER, credential: METERED_PASS },
+    { urls: 'turns:global.relay.metered.ca:443?transport=tcp', username: METERED_USER, credential: METERED_PASS }
+  ];
+  const iceReady = Promise.resolve();
   const peerOpts = () => {
-    const o = { debug: 0 };
+    const o = { debug: 0, config: { iceServers: ICE, iceTransportPolicy: params.get('relay') === '1' ? 'relay' : 'all' } };
     if (params.get('peerhost')) Object.assign(o, { host: params.get('peerhost'), port: +params.get('peerport') || 9000, path: params.get('peerpath') || '/', secure: false });
     return o;
   };
-  const VERSION = '3 · 8 Dec';
+  const VERSION = '4 · 8 Dec · relay';
   const PLACEHOLDER = ['Nikita', 'Donovan', 'Seth', 'Dane', 'Tau', 'Greg', 'Rasika', 'Nikhil', 'Warren', 'Soham', 'Segun', 'Lauren'][Math.floor(Math.random() * 12)];
   const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
   const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
@@ -1011,7 +1022,8 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       return { destroy: () => bc.close() };
     }
     let peer, tries = 0;
-    const start = () => {
+    const start = () => iceReady.then(startNow);
+    const startNow = () => {
       peer = new Peer(PREFIX + code, peerOpts());
       peer.on('open', () => { tries = 0; onReady(); });
       peer.on('connection', c => c.on('open', () => onConn(wrapPeerConn(c))));
@@ -1039,8 +1051,10 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       bc.postMessage({ to: 'host', from: id, kind: 'open' });
       return { destroy: () => bc.close() };
     }
-    const peer = new Peer(undefined, peerOpts());
-    let done = false;
+    let done = false, peer = null;
+    iceReady.then(() => {
+    if (done) return;
+    peer = new Peer(undefined, peerOpts());
     peer.on('open', () => {
       UI.connStage = 'Found the game server. Reaching the host\'s phone…'; UI.render();
       const c = peer.connect(PREFIX + code, { serialization: 'json', reliable: true });
@@ -1050,7 +1064,8 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       c.on('error', () => { if (!done) { done = true; onClose(); } });
     });
     peer.on('error', e => { UI.connErr = e.type || String(e); if (e.type === 'peer-unavailable') onError('room'); else if (!done) { done = true; onClose(); } });
-    return { destroy: () => { done = true; peer.destroy(); } };
+    });
+    return { destroy: () => { done = true; if (peer) peer.destroy(); } };
   }
 
   // ================= host =================
@@ -1087,8 +1102,9 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       const now = Date.now();
       this.conns = this.conns.filter(r => { if (now - r.seen > 15000) { r.conn.close(); return false; } return true; });
       this.conns.forEach(r => r.conn.send({ t: 'ping' }));
+      const before = JSON.stringify(this.seats.map(x => x && x.online));
       this.markOnline();
-      this.publish(true);
+      if (JSON.stringify(this.seats.map(x => x && x.online)) !== before) this.publish(true);
     },
 
     markOnline() {
