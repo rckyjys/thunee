@@ -969,6 +969,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     if (params.get('peerhost')) Object.assign(o, { host: params.get('peerhost'), port: +params.get('peerport') || 9000, path: params.get('peerpath') || '/', secure: false });
     return o;
   };
+  const VERSION = '3 · 8 Dec';
   const PLACEHOLDER = ['Nikita', 'Donovan', 'Seth', 'Dane', 'Tau', 'Greg', 'Rasika', 'Nikhil', 'Warren', 'Soham', 'Segun', 'Lauren'][Math.floor(Math.random() * 12)];
   const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
   const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
@@ -1341,6 +1342,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         ${resume ? `<button class="btn ghost" data-a="resume">Resume hosting room ${esc(saved.code)}</button>` : ''}
         <button class="btn ghost small" data-a="rules">How to play &amp; house rules</button>
         <p class="muted small" style="text-align:center">Host keeps their screen on: the game runs on the host's phone.</p>
+        <p class="muted small" style="text-align:center;opacity:.6">Version ${VERSION}</p>
       </div>`;
     },
 
