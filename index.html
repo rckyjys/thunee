@@ -1041,13 +1041,14 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     const peer = new Peer(undefined, peerOpts());
     let done = false;
     peer.on('open', () => {
+      UI.connStage = 'Found the game server. Reaching the host\'s phone…'; UI.render();
       const c = peer.connect(PREFIX + code, { serialization: 'json', reliable: true });
       c.on('open', () => onOpen(wrapPeerConn(c)));
       c.on('data', onData);
       c.on('close', () => { if (!done) { done = true; onClose(); } });
       c.on('error', () => { if (!done) { done = true; onClose(); } });
     });
-    peer.on('error', e => { if (e.type === 'peer-unavailable') onError('room'); else if (!done) { done = true; onClose(); } });
+    peer.on('error', e => { UI.connErr = e.type || String(e); if (e.type === 'peer-unavailable') onError('room'); else if (!done) { done = true; onClose(); } });
     return { destroy: () => { done = true; peer.destroy(); } };
   }
 
@@ -1242,10 +1243,12 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       }, 4000);
     },
     connect() {
-      UI.connected = false; UI.render();
+      UI.connected = false; UI.connStage = 'Reaching the game server…';
+      if (!this.startedAt) this.startedAt = Date.now();
+      UI.render();
       this.t = clientTransport(this.code, {
         onOpen: conn => {
-          this.conn = conn; this.lastMsg = Date.now();
+          this.conn = conn; this.lastMsg = Date.now(); UI.connStage = 'Connected. Joining the room…';
           conn.send({ t: 'hello', name: UI.name, token: myToken });
           UI.connected = true; UI.render();
         },
@@ -1253,7 +1256,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
         onClose: () => this.reconnect(),
         onError: e => {
           if (e === 'room') {
-            if (!UI.lobby) { UI.toast('No room with that code. Check it and try again.'); this.leave(); }
+            if (!UI.lobby) { try { sessionStorage.setItem('thunee-msg', `No room ${this.code} is open. Check the code, and that the host still has the room on screen.`); } catch (e) { } this.leave(); }
             else this.reconnect();
           }
         }
@@ -1310,7 +1313,12 @@ button.trickrow{width:100%;text-align:left;color:inherit}
       const app = $('#app');
       $('#connbar').classList.toggle('hide', this.connected || this.screen === 'home');
       if (!Host.active && !Client.active) { this.screen = 'home'; app.innerHTML = this.homeHTML(); return; }
-      if (!this.lobby) { app.innerHTML = `<div class="stack home"><div class="logo"><h1>Thunee</h1></div><p class="muted" style="text-align:center">Connecting to room ${esc(Client.code || Host.code)}…</p><button class="btn ghost" data-a="leave">Cancel</button></div>`; return; }
+      if (!this.lobby) {
+        const secs = Client.startedAt ? Math.round((Date.now() - Client.startedAt) / 1000) : 0;
+        const stuck = secs >= 15 ? `<div class="card-panel small"><b>Still not connected after ${secs}s.</b><br>${this.connErr === 'peer-unavailable' ? 'No room with that code is open. Check the code, and that the host still has the room on screen.' : this.connStage && this.connStage.startsWith('Found') ? 'The game server knows the room, but this phone can\'t reach the host\'s phone directly.' : 'This phone can\'t reach the game server.'}${this.connErr ? `<br><span class="muted">Error: ${esc(this.connErr)}</span>` : ''}<br><span class="muted">${esc(navigator.userAgent.slice(0, 120))}</span></div>` : '';
+        app.innerHTML = `<div class="stack home"><div class="logo"><h1>Thunee</h1></div><p class="muted" style="text-align:center">Room ${esc(Client.code || Host.code)}<br>${esc(this.connStage || 'Connecting…')}</p>${stuck}<button class="btn ghost" data-a="leave">Cancel</button></div>`;
+        return;
+      }
       if (!this.lobby.started || !this.view) { this.screen = 'lobby'; app.innerHTML = this.lobbyHTML(); return; }
       this.screen = 'game';
       app.innerHTML = this.gameHTML();
@@ -1366,6 +1374,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
           <div class="set"><span>Seconds to call</span><input type="number" min="4" max="30" data-cfg="windowSecs" value="${c.windowSecs}"></div>
         </div>
         <button class="btn" data-a="start" ${l.seats.some(s => !s) ? 'disabled' : ''}>Start game</button>`
+          : l.you < 0 ? `<p class="muted" style="text-align:center">All four seats are taken${l.started ? ' and a game is running' : ''}. Ask the host to remove a bot to free a seat.</p>`
           : `<p class="muted" style="text-align:center">Waiting for the host to start…</p>`}
         <div class="row center"><button class="btn ghost small" data-a="rules">Rules</button><button class="btn ghost small" data-a="leave">Leave</button></div>
       </div>`;
@@ -1761,6 +1770,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
     b.style.width = Math.max(0, Math.min(100, left / (+b.dataset.total) * 100)) + '%';
   }, 150);
 
+  setInterval(() => { if (Client.active && !UI.lobby) UI.render(); }, 1000);
   document.addEventListener('click', e => UI.click(e));
   document.addEventListener('input', e => UI.input(e));
   document.addEventListener('change', e => UI.input(e));
@@ -1771,6 +1781,7 @@ button.trickrow{width:100%;text-align:left;color:inherit}
   const roomParam = (params.get('room') || '').toUpperCase();
   if (UI.name && j && Date.now() - j.at < 12 * 3600e3 && (!roomParam || roomParam === j.code)) Client.join(j.code);
   UI.render();
+  try { const m = sessionStorage.getItem('thunee-msg'); if (m) { sessionStorage.removeItem('thunee-msg'); UI.toast(m); setTimeout(() => UI.toast(m), 2700); } } catch (e) { }
 })();
 </script>
 </body>
